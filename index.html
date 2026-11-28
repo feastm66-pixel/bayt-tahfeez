@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>بيت التحفيظ - الشيخ عبد الله</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --primary: #0f172a; --accent: #10b981; --gold: #f59e0b; --danger: #ef4444; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-light: #64748b; --border: #e2e8f0; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Tajawal',sans-serif; }
+body { background:var(--bg); color:var(--text); padding-bottom:80px; }
+header { background:var(--primary); color:white; padding:25px 20px; text-align:center; border-bottom-left-radius: 25px; border-bottom-right-radius: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+header h1 { font-size:1.4rem; font-weight:700; }
+header p { font-size:0.85rem; opacity:0.8; margin-top:5px; }
+.offline { background:rgba(255,255,255,0.15); color:white; padding:4px 12px; border-radius:20px; font-size:0.7rem; display:inline-block; margin-top:10px; }
+.page { display:none; padding:20px 15px; max-width:800px; margin: 0 auto; }
+.page.active { display:block; }
+.card { background:var(--card); border-radius:16px; padding:18px; margin-bottom:15px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+.card h3 { color:var(--primary); margin-bottom:15px; font-size:1.05rem; font-weight:700; }
+input, select { width:100%; padding:14px; border:2px solid var(--border); border-radius:12px; margin-bottom:12px; font-size:0.95rem; font-family:inherit; background:var(--bg); }
+input:focus, select:focus { outline:none; border-color:var(--accent); background:white; }
+.btn { background:var(--primary); color:white; border:none; padding:14px; border-radius:12px; cursor:pointer; font-size:0.95rem; font-weight:700; font-family:inherit; width:100%; margin-top:5px; display:flex; justify-content:center; align-items:center; gap:8px;}
+.btn-accent { background:var(--accent); }
+.btn-gold { background:var(--gold); }
+.btn-blue { background:#3b82f6; }
+.btn-wa { background:#25D366; }
+.btn-outline { background:white; color:var(--text); border:2px solid var(--border); }
+.student-row { display:flex; justify-content:space-between; align-items:center; padding:14px; background:var(--bg); border-radius:12px; margin-bottom:10px; border: 1px solid transparent; }
+.student-info { flex:1; }
+.student-name { font-weight:700; display:block; margin-bottom:4px; font-size:0.95rem; }
+.student-meta { font-size:0.8rem; color:var(--text-light); }
+.icon-btn { background:white; border:1px solid var(--border); border-radius:10px; padding:8px 14px; font-size:0.85rem; cursor:pointer; font-family:inherit; font-weight:700; display:flex; align-items:center; gap:5px; }
+.pay-btn { color:var(--gold); border-color:#fcd34d; background:#fffbeb; }
+.del-btn { color:var(--danger); border-color:#fecaca; background:#fef2f2; padding:8px 10px; }
+.bottom-nav { position:fixed; bottom:0; right:0; left:0; background:white; display:flex; justify-content:space-around; padding:10px 5px; box-shadow:0 -4px 20px rgba(0,0,0,0.05); z-index:100; border-top-left-radius: 20px; border-top-right-radius: 20px;}
+.bottom-nav button { background:none; border:none; padding:5px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:0.7rem; color:var(--text-light); font-family:inherit; cursor:pointer; flex:1; font-weight: 700;}
+.bottom-nav button.active { color:var(--primary); transform: translateY(-2px); }
+.bottom-nav .icon { font-size:1.4rem; }
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:15px; }
+.stat-box { background:var(--card); padding:18px; border-radius:16px; text-align:center; box-shadow: 0 2px 12px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+.stat-num { font-size:1.8rem; font-weight:700; color:var(--primary); margin-bottom:4px; }
+.stat-label { font-size:0.8rem; color:var(--text-light); font-weight: 700;}
+.stat-box.green .stat-num { color:var(--accent); }
+.stat-box.red .stat-num { color:var(--danger); }
+.stat-box.gold .stat-num { color:var(--gold); }
+.att-group { display:flex; gap:8px; }
+.att-btn { padding:8px 16px; border:none; border-radius:10px; font-family:inherit; font-size:0.85rem; cursor:pointer; font-weight:700; }
+.btn-present { background:#ecfdf5; color:var(--accent); border: 1px solid #a7f3d0; }
+.btn-absent { background:#fef2f2; color:var(--danger); border: 1px solid #fecaca; }
+.btn-present.active { background:var(--accent); color:white; border-color:var(--accent); }
+.btn-absent.active { background:var(--danger); color:white; border-color:var(--danger); }
+.accordion { margin-bottom: 15px; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--border); }
+.acc-header { padding: 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: var(--card); font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+.acc-content { padding: 0 15px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease; background: var(--bg); }
+.acc-content.open { max-height: 2000px; padding: 15px; border-top: 1px solid var(--border); }
+.acc-icon { transition: transform 0.3s; }
+.acc-header.open .acc-icon { transform: rotate(180deg); }
+.badge { display:inline-block; padding:5px 12px; border-radius:20px; font-size:0.75rem; font-weight:700; }
+.badge-success { background:#ecfdf5; color:var(--accent); }
+.badge-danger { background:#fef2f2; color:var(--danger); }
+.badge-warning { background:#fffbeb; color:var(--gold); }
+.empty { text-align:center; color:var(--text-light); padding:25px; font-size:0.9rem; }
+.date-header { background:var(--primary); color:white; padding:15px; border-radius:12px; text-align:center; margin-bottom:15px; font-weight:700; }
+</style>
+</head>
+<body>
+
+<header><h1>🏛️ بيت التحفيظ</h1><p>تحت إدارة الشيخ عبد الله</p><span class="offline">✅ يعمل بدون إنترنت</span></header>
+
+<div id="home" class="page active">
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num" id="stat-students">0</div><div class="stat-label">👨‍🎓 طالب</div></div>
+    <div class="stat-box green"><div class="stat-num" id="stat-attendance">0</div><div class="stat-label">✅ حضور اليوم</div></div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box gold"><div class="stat-num" id="stat-paid">0</div><div class="stat-label">✅ دفعوا</div></div>
+    <div class="stat-box red"><div class="stat-num" id="stat-unpaid">0</div><div class="stat-label">⚠️ متأخرين</div></div>
+  </div>
+  <div class="card">
+    <h3>💰 الملخص المالي</h3>
+    <p style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>المحصل:</span> <strong style="color:var(--accent)"><span id="home-collected">0</span> ج</strong></p>
+    <p style="display:flex; justify-content:space-between;"><span>المتأخرات:</span> <strong style="color:var(--danger)"><span id="home-pending">0</span> ج</strong></p>
+  </div>
+</div>
+
+<div id="students" class="page">
+  <div class="card">
+    <h3>➕ إضافة طالب</h3>
+    <input type="text" id="new-name" placeholder="اسم الطالب">
+    <input type="text" id="new-phone" placeholder="رقم الهاتف">
+    <input type="number" id="new-fee" placeholder="الاشتراك (جنيه)" value="100">
+    <button class="btn btn-accent" onclick="addStudent()">إضافة</button>
+  </div>
+  <div class="card">
+    <h3>👨‍🎓 الطلاب</h3>
+    <div id="students-list"></div>
+  </div>
+</div>
+
+<div id="attendance" class="page">
+  <div class="date-header" id="att-current-date"></div>
+  <div class="card">
+    <h3>📝 تسجيل حضور اليوم</h3>
+    <div id="attendance-today-list"></div>
+  </div>
+  <h3 style="color:var(--primary); margin: 20px 5px 10px; font-size:1.1rem;">🗓️ سجل الأيام السابقة</h3>
+  <div id="attendance-archive"></div>
+</div>
+
+<div id="hifz" class="page">
+  <div class="card">
+    <h3>📖 تسجيل حفظ</h3>
+    <select id="hifz-student"></select>
+    <input type="text" id="hifz-content" placeholder="المحتوى">
+    <button class="btn btn-accent" onclick="saveHifz()">💾 حفظ</button>
+  </div>
+  <div class="card">
+    <h3>📋 آخر التسجيلات</h3>
+    <div id="hifz-list"></div>
+  </div>
+</div>
+
+<div id="payments" class="page">
+  <h3 style="color:var(--primary); margin: 5px 5px 10px; font-size:1.1rem;">💰 اشتراكات الشهور</h3>
+  <div id="payments-archive"></div>
+</div>
+
+<div id="reports" class="page">
+  <div class="card">
+    <h3>📊 الإحصائيات</h3>
+    <p style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>الطلاب:</span> <strong id="rep-total">0</strong></p>
+    <p style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>الحفظ:</span> <strong id="rep-hifz">0</strong></p>
+    <p style="display:flex; justify-content:space-between;"><span>الدفعات:</span> <strong id="rep-payments">0</strong></p>
+  </div>
+  <div class="card">
+    <h3>⚠️ متأخرين الشهر</h3>
+    <div id="late-students"></div>
+    <button class="btn btn-wa" onclick="remindAll()" style="margin-top:10px;">📱 تذكير جماعي</button>
+  </div>
+  <div class="card">
+    <h3>💾 النسخ الاحتياطي</h3>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-blue" onclick="exportBackup()">⬇️ تصدير</button>
+      <button class="btn btn-outline" onclick="document.getElementById('import-file').click()">⬆️ استيراد</button>
+    </div>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="showPage('home', this)"><span class="icon">🏠</span>الرئيسية</button>
+  <button onclick="showPage('students', this)"><span class="icon">👨‍🎓</span>الطلاب</button>
+  <button onclick="showPage('attendance', this)"><span class="icon">📅</span>الحضور</button>
+  <button onclick="showPage('hifz', this)"><span class="icon">📖</span>الحفظ</button>
+  <button onclick="showPage('payments', this)"><span class="icon">💰</span>الاشتراكات</button>
+  <button onclick="showPage('reports', this)"><span class="icon">📊</span>التقارير</button>
+</nav>
+
+<script>
+let students = JSON.parse(localStorage.getItem('students') || '[]');
+let hifzLog = JSON.parse(localStorage.getItem('hifzLog') || '[]');
+let payments = JSON.parse(localStorage.getItem('payments') || '[]');
+let attendanceLog = JSON.parse(localStorage.getItem('attendanceLog') || '[]');
+const today = new Date().toISOString().split('T')[0];
+const currentMonth = today.substring(0,7);
+
+function save() { localStorage.setItem('students', JSON.stringify(students)); localStorage.setItem('hifzLog', JSON.stringify(hifzLog)); localStorage.setItem('payments', JSON.stringify(payments)); localStorage.setItem('attendanceLog', JSON.stringify(attendanceLog)); }
+
+function showPage(id, btn) { 
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); 
+  document.getElementById(id).classList.add('active'); 
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active')); 
+  btn.classList.add('active'); 
+  renderAll(); 
+}
+
+function addStudent() { 
+  const name = document.getElementById('new-name').value.trim(); 
+  const phone = document.getElementById('new-phone').value.trim(); 
+  const fee = parseInt(document.getElementById('new-fee').value) || 100; 
+  if (!name) return alert('أدخل الاسم'); 
+  students.push({ id: Date.now(), name, phone, fee }); save(); renderAll(); 
+  document.getElementById('new-name').value = ''; document.getElementById('new-phone').value = ''; 
+  alert('✅ تم'); 
+}
+
+function deleteStudent(id) { 
+  if(!confirm('حذف؟')) return; 
+  students = students.filter(s => s.id !== id); 
+  attendanceLog = attendanceLog.filter(a => a.studentId != id); 
+  save(); renderAll(); 
+}
+
+function markAttendance(studentId, status) { 
+  const existing = attendanceLog.find(a => a.studentId == studentId && a.date === today); 
+  if (existing) { existing.status = status; } 
+  else { attendanceLog.push({ studentId, date: today, status }); } 
+  save(); renderAll(); 
+}
+
+function saveHifz() { 
+  const sid = document.getElementById('hifz-student').value; 
+  const content = document.getElementById('hifz-content').value.trim(); 
+  if (!sid || !content) return alert('أكمل البيانات'); 
+  const student = students.find(s => s.id == sid); 
+  hifzLog.unshift({ studentId: sid, studentName: student.name, content, date: today }); 
+  save(); renderAll(); 
+  document.getElementById('hifz-content').value = ''; 
+  alert('✅ تم'); 
+}
+
+function getPaid(sid, month) { return payments.filter(p => p.studentId == sid && p.month === month).reduce((sum, p) => sum + p.amount, 0); }
+
+function quickPay(id, month) { 
+  const student = students.find(s => s.id == id); 
+  if(!student) return; 
+  if(confirm(`دفع ${student.fee} ج للطالب ${student.name}؟`)) { 
+    payments.unshift({ studentId: id, studentName: student.name, amount: student.fee, month: month, date: today }); 
+    save(); renderAll(); 
+  } 
+}
+
+function exportBackup() { 
+  const data = { students, hifzLog, payments, attendanceLog }; 
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }); 
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bayt-backup.json'; a.click(); 
+}
+
+function importBackup(e) { 
+  const reader = new FileReader(); 
+  reader.onload = (ev) => { 
+    const data = JSON.parse(ev.target.result); 
+    if(confirm('استبدال البيانات؟')) { 
+      students = data.students || []; hifzLog = data.hifzLog || []; payments = data.payments || []; attendanceLog = data.attendanceLog || []; 
+      save(); renderAll(); 
+    } 
+  }; 
+  reader.readAsText(e.target.files[0]); 
+}
+
+function remindAll() { 
+  const late = students.filter(s => getPaid(s.id, currentMonth) < s.fee && s.phone); 
+  if(!late.length) return alert('لا يوجد متأخرين'); 
+  late.forEach((s, i) => { 
+    setTimeout(() => { 
+      let phone = s.phone.replace(/\D/g,''); 
+      if(phone.startsWith('0')) phone = '20' + phone.substring(1); 
+      const msg = `تذكير باشتراك ${s.name}. المطلوب: ${s.fee} ج.`; 
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank'); 
+    }, i * 1500); 
+  }); 
+}
+
+function toggleAcc(id) { 
+  document.getElementById(id).classList.toggle('open'); 
+  const header = document.getElementById(id + '-header'); 
+  if(header) header.classList.toggle('open'); 
+}
+
+function renderAll() {
+  document.getElementById('stat-students').textContent = students.length;
+  document.getElementById('stat-attendance').textContent = attendanceLog.filter(a => a.date === today && a.status === 'present').length;
+  let paidC=0, unpaidC=0, col=0, pend=0;
+  students.forEach(s => { const p = getPaid(s.id, currentMonth); if(p>=s.fee) paidC++; else {unpaidC++; pend += (s.fee-p);} col+=p; });
+  document.getElementById('stat-paid').textContent = paidC; 
+  document.getElementById('stat-unpaid').textContent = unpaidC; 
+  document.getElementById('home-collected').textContent = col; 
+  document.getElementById('home-pending').textContent = pend;
+
+  document.getElementById('students-list').innerHTML = students.map(s => `<div class="student-row"><div class="student-info"><span class="student-name">${s.name}</span><span class="student-meta">${s.phone || '—'} • ${s.fee} ج</span></div><button class="icon-btn del-btn" onclick="deleteStudent(${s.id})">🗑️</button></div>`).join('') || '<p class="empty">لا يوجد طلاب</p>';
+
+  const dateStr = new Date().toLocaleDateString('ar-EG', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('att-current-date').textContent = `📅 ${dateStr}`;
+  document.getElementById('attendance-today-list').innerHTML = students.map(s => { 
+    const att = attendanceLog.find(a => a.studentId == s.id && a.date === today); 
+    const isP = att && att.status === 'present'; 
+    const isA = att && att.status === 'absent'; 
+    return `<div class="student-row"><div class="student-info"><span class="student-name">${s.name}</span></div><div class="att-group"><button class="att-btn btn-present ${isP ? 'active' : ''}" onclick="markAttendance(${s.id}, 'present')">حاضر</button><button class="att-btn btn-absent ${isA ? 'active' : ''}" onclick="markAttendance(${s.id}, 'absent')">غائب</button></div></div>`; 
+  }).join('') || '<p class="empty">لا يوجد طلاب</p>';
+
+  const uniqueAttDates = [...new Set(attendanceLog.map(a => a.date))].filter(d => d !== today).sort().reverse();
+  document.getElementById('attendance-archive').innerHTML = uniqueAttDates.map(date => {
+    const fDate = new Date(date).toLocaleDateString('ar-EG', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    const listHtml = students.map(s => { 
+      const r = attendanceLog.find(a => a.date === date && a.studentId == s.id); 
+      const st = r ? (r.status === 'present' ? '<span class="badge badge-success">حاضر</span>' : '<span class="badge badge-danger">غائب</span>') : '<span class="badge badge-warning">لم يسجل</span>'; 
+      return `<div class="student-row"><span class="student-name">${s.name}</span> ${st}</div>`; 
+    }).join('');
+    return `<div class="accordion"><div class="acc-header" id="att-${date}-h" onclick="toggleAcc('att-${date}')"><span>${fDate}</span><span class="acc-icon">▼</span></div><div class="acc-content" id="att-${date}">${listHtml}</div></div>`;
+  }).join('') || '<p class="empty">لا يوجد سجل أيام سابقة</p>';
+
+  const uniqueMonths = [...new Set(payments.map(p => p.month))].sort().reverse();
+  if(!uniqueMonths.includes(currentMonth)) uniqueMonths.unshift(currentMonth);
+  document.getElementById('payments-archive').innerHTML = uniqueMonths.map(month => {
+    const mName = new Date(month + "-01").toLocaleDateString('ar-EG', { year:'numeric', month:'long' });
+    let mCol = 0; 
+    const listHtml = students.map(s => { 
+      const p = getPaid(s.id, month); 
+      mCol += p; 
+      const act = p >= s.fee ? '<span class="badge badge-success">✅ دفع</span>' : `<button class="icon-btn pay-btn" onclick="quickPay(${s.id}, '${month}')">💰 دفع ${s.fee} ج</button>`; 
+      return `<div class="student-row"><div class="student-info"><span class="student-name">${s.name}</span></div>${act}</div>`; 
+    }).join('');
+    return `<div class="accordion"><div class="acc-header" id="pay-${month}-h" onclick="toggleAcc('pay-${month}')"><div><div>${mName}</div><div style="font-size:0.8rem; color:var(--accent); margin-top:4px;">المحصل: ${mCol} ج</div></div><span class="acc-icon">▼</span></div><div class="acc-content" id="pay-${month}">${listHtml || '<p class="empty">لا يوجد طلاب</p>'}</div></div>`;
+  }).join('');
+
+  document.getElementById('hifz-student').innerHTML = '<option value="">-- اختر --</option>' + students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+  document.getElementById('hifz-list').innerHTML = hifzLog.slice(0,10).map(h => `<div class="student-row"><div class="student-info"><span class="student-name">${h.studentName}</span><span class="student-meta">${h.content}</span></div><span class="badge badge-success">${h.date}</span></div>`).join('') || '<p class="empty">لا يوجد تسجيلات</p>';
+  
+  document.getElementById('rep-total').textContent = students.length; 
+  document.getElementById('rep-hifz').textContent = hifzLog.length; 
+  document.getElementById('rep-payments').textContent = payments.length;
+  document.getElementById('late-students').innerHTML = students.filter(s => getPaid(s.id, currentMonth) < s.fee).map(s => `<div class="student-row"><span class="student-name">${s.name}</span><span class="badge badge-danger">${s.fee - getPaid(s.id, currentMonth)} ج</span></div>`).join('') || '<p class="empty">✅ لا يوجد متأخرين</p>';
+}
+renderAll();
+</script>
+</body>
+  </html>
